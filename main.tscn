@@ -1,0 +1,541 @@
+[gd_scene load_steps=35 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_uhsja"]
+[ext_resource type="Script" path="res://alumno/mundo.gd" id="2_1dxmu"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_vbq4x"]
+[ext_resource type="Shader" path="res://shaders/agua.gdshader" id="4_en012"]
+[ext_resource type="Script" path="res://alumno/personaje.gd" id="5_7q1vm"]
+[ext_resource type="Script" path="res://alumno/juego.gd" id="6_605t7"]
+[ext_resource type="Script" path="res://alumno/hud.gd" id="8_adaty"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tinkg"]
+sky_top_color = Color(0.3825, 0.6256, 0.85, 1)
+sky_horizon_color = Color(0.78, 0.89, 0.96, 1)
+ground_bottom_color = Color(0.25, 0.4, 0.55, 1)
+ground_horizon_color = Color(0.78, 0.89, 0.96, 1)
+
+[sub_resource type="Sky" id="Sky_kyhag"]
+sky_material = SubResource("ProceduralSkyMaterial_tinkg")
+
+[sub_resource type="Environment" id="Environment_2ovc4"]
+background_mode = 2
+sky = SubResource("Sky_kyhag")
+ambient_light_source = 3
+ambient_light_energy = 0.9
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.78, 0.89, 0.96, 1)
+fog_density = 0.005
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onyvu"]
+render_priority = 0
+shader = ExtResource("3_vbq4x")
+shader_parameter/tinte = Color(1, 1, 1, 1)
+shader_parameter/bandas = 4
+shader_parameter/brillo_borde = null
+shader_parameter/repeticion = 60.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k6s6a"]
+render_priority = 0
+shader = ExtResource("4_en012")
+shader_parameter/color_costa = null
+shader_parameter/color_hondo = null
+shader_parameter/amplitud = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lomxo"]
+size = Vector2(240, 240)
+subdivide_width = 120
+subdivide_depth = 120
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cqxny"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7fnsk"]
+render_priority = 0
+shader = ExtResource("3_vbq4x")
+shader_parameter/tinte = Color(0.15, 0.45, 0.85, 1)
+shader_parameter/bandas = 3
+shader_parameter/brillo_borde = null
+shader_parameter/repeticion = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_mhrkl"]
+size = Vector3(0.62, 0.72, 0.36)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pinlp"]
+render_priority = 0
+shader = ExtResource("3_vbq4x")
+shader_parameter/tinte = Color(0.4, 0.26, 0.14, 1)
+shader_parameter/bandas = 3
+shader_parameter/brillo_borde = null
+shader_parameter/repeticion = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_p6081"]
+size = Vector3(0.42, 0.5, 0.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s614u"]
+render_priority = 0
+shader = ExtResource("3_vbq4x")
+shader_parameter/tinte = Color(0.95, 0.75, 0.58, 1)
+shader_parameter/bandas = 3
+shader_parameter/brillo_borde = null
+shader_parameter/repeticion = null
+
+[sub_resource type="SphereMesh" id="SphereMesh_sug63"]
+radius = 0.27
+height = 0.54
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_exic8"]
+render_priority = 0
+shader = ExtResource("3_vbq4x")
+shader_parameter/tinte = Color(0, 0, 0, 1)
+shader_parameter/bandas = 3
+shader_parameter/brillo_borde = null
+shader_parameter/repeticion = null
+
+[sub_resource type="SphereMesh" id="SphereMesh_3ca2v"]
+radius = 0.045
+height = 0.09
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ptov3"]
+render_priority = 0
+shader = ExtResource("3_vbq4x")
+shader_parameter/tinte = Color(0.85, 0.15, 0.12, 1)
+shader_parameter/bandas = 3
+shader_parameter/brillo_borde = null
+shader_parameter/repeticion = null
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m77ro"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.04
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lxvqr"]
+top_radius = 0.0
+bottom_radius = 0.28
+height = 0.34
+radial_segments = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wis3o"]
+render_priority = 0
+shader = ExtResource("3_vbq4x")
+shader_parameter/tinte = Color(0.22, 0.22, 0.32, 1)
+shader_parameter/bandas = 3
+shader_parameter/brillo_borde = null
+shader_parameter/repeticion = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_ythr0"]
+size = Vector3(0.22, 0.62, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ma1ba"]
+size = Vector3(0.25, 0.12, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rnpkk"]
+size = Vector3(0.16, 0.56, 0.18)
+
+[sub_resource type="SphereMesh" id="SphereMesh_r47ky"]
+radius = 0.09
+height = 0.18
+radial_segments = 12
+rings = 6
+
+[sub_resource type="Animation" id="Animation_7awh2"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Modelo/PiernaI:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.9, 0, 0), Vector3(0, 0, 0), Vector3(-0.9, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Modelo/PiernaD:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.9, 0, 0), Vector3(0, 0, 0), Vector3(0.9, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Modelo/BrazoI:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0, 0), Vector3(0, 0, 0), Vector3(0.7, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Modelo/BrazoD:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.7, 0, 0), Vector3(0, 0, 0), Vector3(-0.7, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Modelo:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.06, 0), Vector3(0, 0, 0), Vector3(0, 0.06, 0), Vector3(0, 0, 0), Vector3(0, 0.06, 0), Vector3(0, 0, 0), Vector3(0, 0.06, 0), Vector3(0, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Modelo:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qcbmq"]
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Modelo/PiernaI:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Modelo/PiernaD:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Modelo/BrazoI:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0.06), Vector3(0, 0, 0.14), Vector3(0, 0, 0.06)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Modelo/BrazoD:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.06), Vector3(0, 0, -0.14), Vector3(0, 0, -0.06)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Modelo:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Modelo:scale")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 1.025, 1), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gfnlg"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Modelo/PiernaI:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.5, 0, 0), Vector3(-0.5, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Modelo/PiernaD:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.6, 0, 0), Vector3(0.6, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Modelo/BrazoI:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.6, 0, 0.2), Vector3(-2.6, 0, 0.2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Modelo/BrazoD:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.6, 0, -0.2), Vector3(-2.6, 0, -0.2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Modelo:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Modelo:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.35, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(0.92, 1.1, 0.92), Vector3(1, 1, 1), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fgr32"]
+_data = {
+"caminar": SubResource("Animation_7awh2"),
+"idle": SubResource("Animation_qcbmq"),
+"salto": SubResource("Animation_gfnlg")
+}
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_uhsja")
+
+[node name="Mundo" type="Node3D" parent="."]
+script = ExtResource("2_1dxmu")
+
+[node name="Sol" type="DirectionalLight3D" parent="Mundo"]
+transform = Transform3D(0.819152, 0.42625, -0.383798, 0, 0.669131, 0.743145, 0.573576, -0.608749, 0.54812, 0, 0, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.25
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 90.0
+
+[node name="Ambiente" type="WorldEnvironment" parent="Mundo"]
+environment = SubResource("Environment_2ovc4")
+
+[node name="Terreno" type="MeshInstance3D" parent="Mundo"]
+material_override = SubResource("ShaderMaterial_onyvu")
+
+[node name="TerrenoColision" type="StaticBody3D" parent="Mundo"]
+
+[node name="Forma" type="CollisionShape3D" parent="Mundo/TerrenoColision"]
+
+[node name="Agua" type="MeshInstance3D" parent="Mundo"]
+material_override = SubResource("ShaderMaterial_k6s6a")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_lomxo")
+
+[node name="Arboles" type="Node3D" parent="Mundo"]
+
+[node name="Personaje" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1, 0)
+floor_max_angle = 0.959931
+floor_snap_length = 0.5
+script = ExtResource("5_7q1vm")
+
+[node name="Colision" type="CollisionShape3D" parent="Personaje"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_cqxny")
+
+[node name="Giro" type="Node3D" parent="Personaje"]
+
+[node name="Modelo" type="Node3D" parent="Personaje/Giro"]
+
+[node name="Torso" type="MeshInstance3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("ShaderMaterial_7fnsk")
+mesh = SubResource("BoxMesh_mhrkl")
+
+[node name="Mochila" type="MeshInstance3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, -0.27)
+material_override = SubResource("ShaderMaterial_pinlp")
+mesh = SubResource("BoxMesh_p6081")
+
+[node name="Cabeza" type="MeshInstance3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+material_override = SubResource("ShaderMaterial_s614u")
+mesh = SubResource("SphereMesh_sug63")
+
+[node name="OjoI" type="MeshInstance3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.66, 0.24)
+material_override = SubResource("ShaderMaterial_exic8")
+mesh = SubResource("SphereMesh_3ca2v")
+
+[node name="OjoD" type="MeshInstance3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.66, 0.24)
+material_override = SubResource("ShaderMaterial_exic8")
+mesh = SubResource("SphereMesh_3ca2v")
+
+[node name="GorroAla" type="MeshInstance3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
+material_override = SubResource("ShaderMaterial_ptov3")
+mesh = SubResource("CylinderMesh_m77ro")
+
+[node name="Gorro" type="MeshInstance3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.99, 0)
+material_override = SubResource("ShaderMaterial_ptov3")
+mesh = SubResource("CylinderMesh_lxvqr")
+
+[node name="PiernaI" type="Node3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.65, 0)
+
+[node name="Muslo" type="MeshInstance3D" parent="Personaje/Giro/Modelo/PiernaI"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.31, 0)
+material_override = SubResource("ShaderMaterial_wis3o")
+mesh = SubResource("BoxMesh_ythr0")
+
+[node name="Zapato" type="MeshInstance3D" parent="Personaje/Giro/Modelo/PiernaI"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0.04)
+material_override = SubResource("ShaderMaterial_pinlp")
+mesh = SubResource("BoxMesh_ma1ba")
+
+[node name="BrazoI" type="Node3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.3, 0)
+
+[node name="Manga" type="MeshInstance3D" parent="Personaje/Giro/Modelo/BrazoI"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+material_override = SubResource("ShaderMaterial_7fnsk")
+mesh = SubResource("BoxMesh_rnpkk")
+
+[node name="Mano" type="MeshInstance3D" parent="Personaje/Giro/Modelo/BrazoI"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.58, 0)
+material_override = SubResource("ShaderMaterial_s614u")
+mesh = SubResource("SphereMesh_r47ky")
+
+[node name="PiernaD" type="Node3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.65, 0)
+
+[node name="Muslo" type="MeshInstance3D" parent="Personaje/Giro/Modelo/PiernaD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.31, 0)
+material_override = SubResource("ShaderMaterial_wis3o")
+mesh = SubResource("BoxMesh_ythr0")
+
+[node name="Zapato" type="MeshInstance3D" parent="Personaje/Giro/Modelo/PiernaD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0.04)
+material_override = SubResource("ShaderMaterial_pinlp")
+mesh = SubResource("BoxMesh_ma1ba")
+
+[node name="BrazoD" type="Node3D" parent="Personaje/Giro/Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.3, 0)
+
+[node name="Manga" type="MeshInstance3D" parent="Personaje/Giro/Modelo/BrazoD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+material_override = SubResource("ShaderMaterial_7fnsk")
+mesh = SubResource("BoxMesh_rnpkk")
+
+[node name="Mano" type="MeshInstance3D" parent="Personaje/Giro/Modelo/BrazoD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.58, 0)
+material_override = SubResource("ShaderMaterial_s614u")
+mesh = SubResource("SphereMesh_r47ky")
+
+[node name="Animador" type="AnimationPlayer" parent="Personaje/Giro"]
+libraries = {
+"": SubResource("AnimationLibrary_fgr32")
+}
+
+[node name="Camara" type="Camera3D" parent="Personaje"]
+transform = Transform3D(1, 0, 0, 0, 0.910782, 0.412888, 0, -0.412888, 0.910782, 0, 10.9, 7.5)
+top_level = true
+current = true
+fov = 68.0
+far = 400.0
+
+[node name="Juego" type="Node3D" parent="."]
+script = ExtResource("6_605t7")
+
+[node name="Gemas" type="Node3D" parent="Juego"]
+
+[node name="Obstaculos" type="Node3D" parent="Juego"]
+
+[node name="CapaHUD" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CapaHUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_adaty")
